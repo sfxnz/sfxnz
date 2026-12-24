@@ -44,15 +44,15 @@
 
   <!-- Subtle architectural node accents (right side) -->
   <g stroke="#a5b4fc" stroke-opacity="0.22" fill="none">
-    <rect x="960" y="42" width="260" height="106" rx="10" stroke-width="1"/>
-    <line x1="960" y1="74" x2="1220" y2="74" stroke-width="1"/>
-    <circle cx="978" cy="58" r="3.5" fill="#818cf8" fill-opacity="0.85" stroke="none"/>
-    <circle cx="992" cy="58" r="3.5" fill="#d6c7b2" fill-opacity="0.65" stroke="none"/>
-    <circle cx="1006" cy="58" r="3.5" fill="#52525b" fill-opacity="0.7" stroke="none"/>
+    <rect x="926" y="42" width="294" height="106" rx="10" stroke-width="1"/>
+    <line x1="926" y1="74" x2="1220" y2="74" stroke-width="1"/>
+    <circle cx="944" cy="58" r="3.5" fill="#818cf8" fill-opacity="0.85" stroke="none"/>
+    <circle cx="958" cy="58" r="3.5" fill="#d6c7b2" fill-opacity="0.65" stroke="none"/>
+    <circle cx="972" cy="58" r="3.5" fill="#52525b" fill-opacity="0.7" stroke="none"/>
   </g>
-  <text x="1024" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#a8a29e" letter-spacing="0.8">BLACKWELL SM_121A // TP=2</text>
-  <text x="978" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#e7e5e4">2x NVIDIA DGX Spark (GB10)</text>
-  <text x="978" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#a5b4fc">EXL3 + vLLM + TensorFold</text>
+  <text x="990" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#a8a29e" letter-spacing="0.8">BLACKWELL SM_121A // TP=2</text>
+  <text x="944" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#e7e5e4">2x NVIDIA DGX Spark (GB10)</text>
+  <text x="944" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#a5b4fc">EXL3 + vLLM + TensorFold</text>
 
   <!-- Brand eyebrow -->
   <rect x="64" y="48" width="144" height="26" rx="13" fill="#1e1b4b" stroke="#6366f1" stroke-opacity="0.55" stroke-width="1"/>
