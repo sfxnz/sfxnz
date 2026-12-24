@@ -13,12 +13,14 @@ One-command local LLM serving recipes, EXL3 quantizations, and Blackwell `sm_121
 
 ### Featured Stack (Round 48)
 
-| Model | Hardware | Engine | Quant | Measured Highlights | Weights |
-|---|---|---|---|---|---|
-| [**DeepSeek-V4.1-Flash-1214**](https://github.com/sfxnz/DeepSeek-V4.1-Flash-1214-EXL3-2.78bpw-vLLM-2x-DGX-Spark) | 2x Spark, TP=2 | vLLM + `sm_121a` kernels | 2.780 bpw EXL3 | **58.61 tok/s** C1 prose, **5,000 tok/s** 64K prefill, **50.7 s** cold boot | [HF](https://huggingface.co/sfxnz/DeepSeek-V4.1-Flash-1214-EXL3) |
-| [**GLM-5.3-Flash EXL3 4bpw**](https://github.com/sfxnz/GLM-5.3-Flash-EXL3-4bpw-TensorFold-2x-DGX-Spark) | 2x Spark, TP=2 | TensorFold | 4.00 bpw EXL3 | **40.30 tok/s** C1 prose (T=1.0) | [HF](https://huggingface.co/sfxnz/GLM-5.3-Flash-EXL3-4bpw) |
-| [**Qwen4-35B-A3B-FP8**](https://github.com/sfxnz/Qwen4-35B-A3B-FP8-vLLM-DGX-Spark) | 1x Spark | vLLM | FP8 | **66.63 tok/s** C1 prose (Apache-2.0 MTP) | [HF](https://huggingface.co/Qwen) |
-| [**Inkling-2-Mini**](https://github.com/sfxnz/Inkling-2-Mini-TensorFold-DGX-Spark) | 1x Spark | TensorFold | NVFP4 | **56.95 tok/s** C1 prose | [HF](https://huggingface.co/sfxnz) |
+> **Decode benchmark policy:** All public decode numbers are gated on **Non-Greedy Prose (`T = 0.7-1.0`, Thinking On)** and are pending re-measurement. The table below lists verified Prefill, Cold Boot, and KV Capacity metrics.
+
+| Model | Hardware | Engine | Quant | Verified Prefill / Boot / KV | Decode (T=0.7-1.0, Thinking On) | Weights |
+|---|---|---|---|---|---|---|
+| [**DeepSeek-V4.1-Flash-1214**](https://github.com/sfxnz/DeepSeek-V4.1-Flash-1214-EXL3-2.78bpw-vLLM-2x-DGX-Spark) | 2x Spark, TP=2 | vLLM + `sm_121a` kernels | 2.780 bpw EXL3 | **5,000 tok/s** 64K cold prefill, **50.7 s** cold boot, **3.5 GiB** 4x500K packed KV | Pending | [HF](https://huggingface.co/sfxnz/DeepSeek-V4.1-Flash-1214-EXL3) |
+| [**GLM-5.3-Flash EXL3 4bpw**](https://github.com/sfxnz/GLM-5.3-Flash-EXL3-4bpw-TensorFold-2x-DGX-Spark) | 2x Spark, TP=2 | TensorFold | 4.00 bpw EXL3 | 2x GB10 TP=2 EXL3 serving stack | Pending | [HF](https://huggingface.co/sfxnz/GLM-5.3-Flash-EXL3-4bpw) |
+| [**Qwen4-35B-A3B-FP8**](https://github.com/sfxnz/Qwen4-35B-A3B-FP8-vLLM-DGX-Spark) | 1x Spark | vLLM | FP8 | Single-Spark FP8 + Apache-2.0 MTP stack | Pending | [HF](https://huggingface.co/Qwen) |
+| [**Inkling-2-Mini**](https://github.com/sfxnz/Inkling-2-Mini-TensorFold-DGX-Spark) | 1x Spark | TensorFold | NVFP4 | Single-Spark NVFP4 TensorFold stack | Pending | [HF](https://huggingface.co/sfxnz) |
 
 ### Quick Launch (Flagship 763B on 2x DGX Spark)
 
