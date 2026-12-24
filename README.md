@@ -1,38 +1,39 @@
-# sfxnz
+<p align="center">
+  <img src="assets/hero-banner.svg" alt="sfxnz - Frontier Open-Weight LLM Inference on NVIDIA DGX Spark (GB10)" width="100%">
+</p>
 
-**2× NVIDIA DGX Spark (GB10) · Open Weights · One-Command Local AI**
+One-command local LLM serving recipes, EXL3 quantizations, and Blackwell `sm_121a` kernels for one or two NVIDIA DGX Spark (GB10) nodes. Every recipe boots with `./run.sh`, and every number links to measured hardware evidence.
 
-Runnable recipes, EXL3 quantizations, and measured numbers for frontier open-weight models on one or two DGX Sparks. Every recipe boots with `./run.sh`, and every number comes from a published evidence file.
+> [!TIP]
+> **Start here:**
+> - [**spark-recipes**](https://github.com/sfxnz/spark-recipes): Full catalog of verified 1x and 2x NVIDIA DGX Spark serving recipes.
+> - [**Sparkline**](https://github.com/sfxnz/sparkline): Self-hosted GPU telemetry, capacity planning, and reproducible LLM benchmarks. Try the live demo without a Spark:
+>   `docker run --rm -p 127.0.0.1:9701:9700 ghcr.io/sfxnz/sparkline --demo --demo-speed 6`
+> - [**Hugging Face EXL3 Packs & Fit Explorer**](https://huggingface.co/sfxnz): Pre-quantized EXL3 checkpoints and the interactive [DGX Spark Fit Explorer](https://huggingface.co/spaces/sfxnz/dgx-spark-fit-explorer).
+
+### Featured Stack (Round 48)
+
+| Model | Hardware | Engine | Quant | Measured Highlights | Weights |
+|---|---|---|---|---|---|
+| [**DeepSeek-V4.1-Flash-1214**](https://github.com/sfxnz/DeepSeek-V4.1-Flash-1214-EXL3-2.78bpw-vLLM-2x-DGX-Spark) | 2x Spark, TP=2 | vLLM + `sm_121a` kernels | 2.780 bpw EXL3 | **58.61 tok/s** C1 prose, **5,000 tok/s** 64K prefill, **50.7 s** cold boot | [HF](https://huggingface.co/sfxnz/DeepSeek-V4.1-Flash-1214-EXL3) |
+| [**GLM-5.3-Flash EXL3 4bpw**](https://github.com/sfxnz/GLM-5.3-Flash-EXL3-4bpw-TensorFold-2x-DGX-Spark) | 2x Spark, TP=2 | TensorFold | 4.00 bpw EXL3 | **40.30 tok/s** C1 prose (T=1.0) | [HF](https://huggingface.co/sfxnz/GLM-5.3-Flash-EXL3-4bpw) |
+| [**Qwen4-35B-A3B-FP8**](https://github.com/sfxnz/Qwen4-35B-A3B-FP8-vLLM-DGX-Spark) | 1x Spark | vLLM | FP8 | **66.63 tok/s** C1 prose (Apache-2.0 MTP) | [HF](https://huggingface.co/Qwen) |
+| [**Inkling-2-Mini**](https://github.com/sfxnz/Inkling-2-Mini-TensorFold-DGX-Spark) | 1x Spark | TensorFold | NVFP4 | **56.95 tok/s** C1 prose | [HF](https://huggingface.co/sfxnz) |
+
+### Quick Launch (Flagship 763B on 2x DGX Spark)
 
 ```bash
 git clone https://github.com/sfxnz/DeepSeek-V4.1-Flash-1214-EXL3-2.78bpw-vLLM-2x-DGX-Spark
 cd DeepSeek-V4.1-Flash-1214-EXL3-2.78bpw-vLLM-2x-DGX-Spark && ./run.sh
 ```
 
----
+### Ecosystem & Tools
 
-### Recipes
-
-| Model | Hardware | Engine | Quant | C1 decode | Weights |
-|---|---|---|---|---:|---|
-| [DeepSeek-V4.1-Flash-1214](https://github.com/sfxnz/DeepSeek-V4.1-Flash-1214-EXL3-2.78bpw-vLLM-2x-DGX-Spark) | 2× Spark, TP=2 | vLLM + vllm-exl3 | 2.780 bpw per-expert mixed-K MCG EXL3 | 49.28 tok/s greedy prose | [HF](https://huggingface.co/sfxnz/DeepSeek-V4.1-Flash-1214-EXL3) |
-| [DeepSeek-V4.1-Flash-1017](https://github.com/sfxnz/DeepSeek-V4.1-Flash-1017-EXL3-2.7bpw-vLLM-2x-DGX-Spark) | 2× Spark, TP=2 | vLLM + vllm-exl3 | 2.70 bpw mixed-K MCG EXL3 | 53.9 tok/s greedy prose | [HF](https://huggingface.co/sfxnz/DeepSeek-V4.1-Flash-1017-EXL3) |
-| [DeepSeek-V4.1-Flash](https://github.com/sfxnz/DeepSeek-V4.1-Flash-EXL3-vLLM-2x-DGX-Spark) | 2× Spark, TP=2 | vLLM + vllm-exl3 | 2.0 bpw MCG EXL3 (Viterbi re-encode) | 43.73 tok/s prose_long | [HF](https://huggingface.co/sfxnz/DeepSeek-V4.1-Flash-EXL3) |
-| [GLM-5.3-Flash EXL3 4bpw](https://github.com/sfxnz/GLM-5.3-Flash-EXL3-4bpw-TensorFold-2x-DGX-Spark) | 2× Spark, TP=2 | TensorFold (patched) | 4.00 bpw MCG EXL3 | 40.30 tok/s prose (strict T=1.0) | [HF](https://huggingface.co/sfxnz/GLM-5.3-Flash-EXL3-4bpw) |
-| [GLM-5.3-Flash NVFP4](https://github.com/sfxnz/GLM-5.3-Flash-NVFP4-vLLM-2x-DGX-Spark) | 2× Spark, TP=2 | vLLM | NVFP4 | 30.04 tok/s prose | [nvidia](https://huggingface.co/nvidia/GLM-5.3-Flash-NVFP4) |
-
-The full index, including the 1× Spark recipes, lives in [spark-recipes](https://github.com/sfxnz/spark-recipes). C1 decode is the single-stream prose figure each recipe README publishes; harness details are in each repo.
-
-### EXL3 packs
-
-[DeepSeek-V4.1-Flash-1214-EXL3](https://huggingface.co/sfxnz/DeepSeek-V4.1-Flash-1214-EXL3) · [DeepSeek-V4.1-Flash-1017-EXL3](https://huggingface.co/sfxnz/DeepSeek-V4.1-Flash-1017-EXL3) · [DeepSeek-V4.1-Flash-EXL3](https://huggingface.co/sfxnz/DeepSeek-V4.1-Flash-EXL3) · [GLM-5.3-Flash-EXL3-4bpw](https://huggingface.co/sfxnz/GLM-5.3-Flash-EXL3-4bpw)
-
-### Tools
-
-- [**sparkline**](https://github.com/sfxnz/sparkline): self-hosted live telemetry, alerts, and benchmarks for DGX Spark clusters. Try the demo with no Spark: `docker run --rm -p 127.0.0.1:9701:9700 ghcr.io/sfxnz/sparkline --demo`
-- [**L.A.I.L**](https://github.com/sfxnz/L.A.I.L): serve and eval any model on your own hardware.
-- [**spark-recipe-template**](https://github.com/sfxnz/spark-recipe-template): the recipe skeleton (`recipe.yaml` as source of truth, render-check CI, evidence rule).
+- [**spark-recipes**](https://github.com/sfxnz/spark-recipes): Complete index of 1x and 2x DGX Spark recipes with hardware SOL comparisons.
+- [**Sparkline**](https://github.com/sfxnz/sparkline): Live GPU telemetry, memory pressure alerts, and repeatable benchmark cards.
+- [**DGX Spark Fit Explorer**](https://huggingface.co/spaces/sfxnz/dgx-spark-fit-explorer): Interactive memory, KV cache, and quantization planner for GB10 unified memory.
+- [**L.A.I.L**](https://github.com/sfxnz/L.A.I.L): Serve and evaluate open-weight models on local hardware.
 
 ---
 
-[X @sfxnz](https://x.com/sfxnz) · [Hugging Face](https://huggingface.co/sfxnz) · [All recipes](https://github.com/sfxnz/spark-recipes)
+[X @sfxnz](https://x.com/sfxnz) · [Hugging Face](https://huggingface.co/sfxnz) · [spark-recipes](https://github.com/sfxnz/spark-recipes) · [Sparkline](https://github.com/sfxnz/sparkline)
