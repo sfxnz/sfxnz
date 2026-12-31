@@ -15,15 +15,18 @@ I push two NVIDIA DGX Sparks to the edge of local AI. I build serving recipes, q
 
 ## Run DeepSeek on two Sparks
 
+Replace `your-worker-ssh-alias` with the SSH destination of the second Spark. If you are upgrading, run `./stop.sh` in the original checkout before updating. [Check the setup guide](https://github.com/sfxnz/DeepSeek-V4.1-Flash-1214-EXL3-2.78bpw-vLLM-2x-DGX-Spark#quick-start).
+
 ```bash
 git clone https://github.com/sfxnz/DeepSeek-V4.1-Flash-1214-EXL3-2.78bpw-vLLM-2x-DGX-Spark
 cd DeepSeek-V4.1-Flash-1214-EXL3-2.78bpw-vLLM-2x-DGX-Spark
+export WORKER_HOST="your-worker-ssh-alias"
 ./run.sh
 ```
 
-[Round 48](https://github.com/sfxnz/DeepSeek-V4.1-Flash-1214-EXL3-2.78bpw-vLLM-2x-DGX-Spark/blob/main/docs/ROUND48_BREAKTHROUGH.md) reached **4,999.5 tok/s** on a cold 64K prompt. Startup took **50.7 s** with warmup. The packed KV pool used **3.5 GiB** per node for four 500K contexts.
+The [current recipe](https://github.com/sfxnz/DeepSeek-V4.1-Flash-1214-EXL3-2.78bpw-vLLM-2x-DGX-Spark) checks both Sparks before launch. Each node reserves **3.5 GiB** for the KV cache. In the [Round 48 tests](https://github.com/sfxnz/DeepSeek-V4.1-Flash-1214-EXL3-2.78bpw-vLLM-2x-DGX-Spark/blob/5b937ff3b829fdd7c183a32d464491d022f5b911/docs/ROUND48_BREAKTHROUGH.md), four requests each retrieved the correct answer from **47,641 input tokens**. Four full 500K sessions remain unverified.
 
-[Verified prose decode](https://github.com/sfxnz/DeepSeek-V4.1-Flash-1214-EXL3-2.78bpw-vLLM-2x-DGX-Spark/tree/main/evidence) reached **39.6 tok/s** for one stream and **73.1 tok/s** total for four. Sparkline run `0my1qry287mk` used distinct prompts, `T=0.8`, thinking on, and zero swap.
+Earlier builds reached **4,999.5 tok/s** on a cold 64K prompt and started in **50.7 s** with warmup. [Sparkline run `0my1qry287mk`](https://github.com/sfxnz/DeepSeek-V4.1-Flash-1214-EXL3-2.78bpw-vLLM-2x-DGX-Spark/blob/5b937ff3b829fdd7c183a32d464491d022f5b911/evidence/0my1qry287mk.json) measured **39.6 tok/s** for one stream and **73.1 tok/s** across four. The prose run requested T=0.8 with thinking on. The effective temperature was not recorded.
 
 ## Tools
 
